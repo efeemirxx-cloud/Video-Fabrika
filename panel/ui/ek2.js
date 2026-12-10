@@ -809,9 +809,19 @@ function rehberSayfaHtml() {
     <p class="aciklama">Girişleri hep sen yaparsın (açılan pencerede ya da tarayıcıda); panel şifre görmez. Bir adımı bitirince durum birkaç saniye içinde kendiliğinden güncellenir; tarayıcı girişleri için pencereyi kapattıktan sonra Yenile'ye bas.
       <br><a data-eylem="kurulumTekrar">İlk açılış sihirbazını yeniden göster</a></p>`;
 }
-function _yoklaBirSure(fn, kosul, kez = 36, ms = 5000) {
+// Giriş bekleme: her iş için TEK yoklayıcı; ekranı yalnız Ayarlar açıkken yeniden çizer (marka ekranında yazı kesilmesin).
+const _yoklayicilar = {};
+function _yoklaBirSure(fn, kosul, kez = 36, ms = 5000, ad = "genel", bitince) {
+  clearInterval(_yoklayicilar[ad]);
   let n = 0;
-  const t = setInterval(async () => { n++; try { await fn(); } catch (e) { /* sonraki tur */ } ciz(); if (kosul() || n >= kez) clearInterval(t); }, ms);
+  _yoklayicilar[ad] = setInterval(async () => {
+    n++;
+    try { await fn(); } catch (e) { /* sonraki tur */ }
+    const oldu = kosul();
+    if (oldu || n >= kez) { clearInterval(_yoklayicilar[ad]); delete _yoklayicilar[ad]; }
+    if (oldu && bitince) bitince();
+    if (S.ayarlar) ciz();
+  }, ms);
 }
 Object.assign(EYLEM, {
   rehberYenile: () => { rehberYukle(); toast("Durum yenileniyor…"); },
@@ -819,13 +829,15 @@ Object.assign(EYLEM, {
   ajanGiris: async (d) => {
     try { await fabrikaJson(["ajan-giris", d.ad]); toast(d.ad === "gemini" ? "Açılan pencerede Antigravity kurulumu ya da Google girişi; bitince pencereyi kapat" : "Açılan pencerede ChatGPT'ye giriş yap"); }
     catch (e) { toast(String(e)); return; }
-    _yoklaBirSure(async () => { S.digerDurum = await fabrikaJson(["ajan-durum"]); }, () => S.digerDurum && S.digerDurum[d.ad] && S.digerDurum[d.ad].oturum);
+    _yoklaBirSure(async () => { S.digerDurum = await fabrikaJson(["ajan-durum"]); }, () => S.digerDurum && S.digerDurum[d.ad] && S.digerDurum[d.ad].oturum,
+      36, 5000, "ajan-" + d.ad, () => toast(`${d.ad === "gemini" ? "Antigravity" : "ChatGPT"} bağlandı`));
   },
   tarayiciAc: async (d) => {
     try { await fabrikaJson(["tarayici", "ac", ...(d && d.url ? [d.url] : [])]); toast("Fabrika tarayıcısı açıldı: giriş yap, sonra pencereyi kapat"); }
     catch (e) { toast(String(e)); return; }
     const site = d && /instagram/.test(d.url || "") ? "Instagram" : "Google";
-    _yoklaBirSure(tarayiciYukle, () => S.tarayiciDurum && (S.tarayiciDurum.siteler || []).includes(site), 40, 6000);
+    _yoklaBirSure(tarayiciYukle, () => S.tarayiciDurum && (S.tarayiciDurum.siteler || []).includes(site), 40, 6000, "tarayici",
+      () => toast(`${site} girişi algılandı${site === "Google" ? ": Flow ve Search Console hazır" : ""}`));
   },
 });
 
@@ -894,4 +906,10 @@ function medyaBankasiHtml(kod) {
           ${o.tur === "video" ? `<span class="mo-sure mono">${o.bas.toFixed(1)}–${o.son.toFixed(1)} sn</span>` : ""}</button>
         <div class="mo-alt"><span>${esc(kisa(dosyaAdi(o.yol), 22))}</span><button class="kucuk-dugme" data-eylem="medyaKullan" data-yol="${esc(o.yol)}" data-bas="${o.bas || ""}" data-son="${o.son || ""}" title="Sohbete ekle">${ikon("arti", 12)}</button></div></div>`).join("")}</div>`
       : '<div class="cok-soluk">Eşleşen malzeme yok.</div>') : ""}</div>`;
+}
+
+// bütün bölümlerin (site dahil) içerik çizimi: yazılan metin ve imleç korunur
+{
+  const _cizTuvalTemel = cizTuval;
+  cizTuval = function (gir = false) { return odakKoru($("#tuval"), () => _cizTuvalTemel(gir)); };
 }

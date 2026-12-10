@@ -56,28 +56,58 @@ def ac(url="https://flow.google.com"):
     return {"profil": PROFIL, "url": url}
 
 
+ONBELLEK = os.path.join(os.path.dirname(PROFIL), "tarayici_durum.json")  # yalnız site ADLARI
+
+
+def _google_profil():
+    """Chrome profiline Google hesabıyla girilmiş mi (Preferences › account_info; e-posta okunmaz, yalnız var/yok)."""
+    try:
+        with open(os.path.join(PROFIL, "Default", "Preferences"), encoding="utf-8") as f:
+            ai = json.load(f).get("account_info") or []
+        return any(isinstance(x, dict) and (x.get("gaia") or x.get("account_id")) for x in ai)
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def durum():
-    """Profil var mı, hangi sitelerde oturum çerezi var (çerez değeri okunmaz, yalnız site adı)."""
+    """Profil var mı, hangi sitelerde oturum var (çerez değeri okunmaz, yalnız çerez/site adı).
+    Fabrika Chrome'u açıkken çerez dosyası kilitlidir: o zaman son başarılı okuma + profilin Google girişi kullanılır."""
     cerez = os.path.join(PROFIL, "Default", "Network", "Cookies")
-    siteler = []
+    siteler, kilitli = [], False
     if os.path.exists(cerez):
+        gecici = os.path.join(os.path.dirname(PROFIL), "_cerez_kopya")
         try:
             import sqlite3
-            gecici = os.path.join(os.path.dirname(PROFIL), "_cerez_kopya")
             shutil.copy2(cerez, gecici)
             db = sqlite3.connect(gecici)
             # yalnız çerez ADLARI: oturum açıkken konan çerezler (değerler okunmaz)
             cift = {(r[0], r[1]) for r in db.execute("select host_key, name from cookies")}
             db.close()
-            os.remove(gecici)
             for ad, host, isimler in (("Google", "google.com", {"SAPISID", "__Secure-3PSID", "SID"}),
                                       ("Instagram", "instagram.com", {"sessionid"})):
                 if any(host in h and n in isimler for h, n in cift):
                     siteler.append(ad)
-        except Exception:  # noqa: BLE001 — Chrome açıkken kilitli olabilir
-            pass
+            try:
+                with open(ONBELLEK, "w", encoding="utf-8") as f:
+                    json.dump({"siteler": siteler}, f)
+            except OSError:
+                pass
+        except Exception:  # noqa: BLE001 — Chrome açıkken dosya kilitli
+            kilitli = True
+            try:
+                with open(ONBELLEK, encoding="utf-8") as f:
+                    siteler = list(json.load(f).get("siteler") or [])
+            except Exception:  # noqa: BLE001
+                siteler = []
+        finally:
+            try:
+                os.remove(gecici)
+            except OSError:
+                pass
+    if "Google" not in siteler and _google_profil():
+        siteler.insert(0, "Google")
     return {"profil": PROFIL, "var": os.path.isdir(os.path.join(PROFIL, "Default")), "chrome": bool(chrome_yolu()),
-            "mcp": os.path.exists(MCP_JS), "siteler": siteler}
+            "mcp": os.path.exists(MCP_JS), "siteler": siteler, "kilitli": kilitli}
 
 
 if __name__ == "__main__":

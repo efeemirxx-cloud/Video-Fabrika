@@ -338,6 +338,9 @@ function zamanlayicilariTemizle() { Z.liste.forEach(clearInterval); Z.liste = []
 function ciz() {
   const u = $("#uygulama");
   const taslak = $("#mesaj")?.value;
+  // yeniden çizimde yazılan metin ve imleç kaybolmasın (odaktaki alan, kimliğiyle)
+  const od = document.activeElement, odId = od && od.id && /^(INPUT|TEXTAREA)$/.test(od.tagName) ? od.id : "";
+  const odDeger = odId ? od.value : "", odBas = odId ? od.selectionStart : 0, odSon = odId ? od.selectionEnd : 0;
   zamanlayicilariTemizle();
   menuKapat();
   const gir = S.gir; S.gir = false;
@@ -355,6 +358,13 @@ function ciz() {
     cizSohbet(true);
     cizTuval(gir);
     calismaCanlandir();
+  }
+  if (odId) {
+    const y = document.getElementById(odId);
+    if (y) {
+      if (!y.value && odDeger) y.value = odDeger;
+      if (document.activeElement !== y) { y.focus({ preventScroll: true }); try { y.setSelectionRange(odBas, odSon); } catch { } }
+    }
   }
   if (gir) u.firstElementChild?.classList.add("ekran-gir");
   // Açık pencereler: yalnız ilk açılışta (ve adım/bölüm değişince içerikte) canlansın; her yeniden çizimde değil.
@@ -996,6 +1006,21 @@ function fazla(kok) {
 function cizTuval(gir = false) {
   const k = $("#tuval");
   if (!k) return;
+  cizTuvalIc(k, gir);
+}
+// Yeniden çizimde odaktaki alanın metni ve imleci korunur (ajan çalışırken içerik sık yenilenir).
+function odakKoru(kap, ciz) {
+  const od = document.activeElement;
+  if (!kap || !od || !kap.contains(od) || !/^(INPUT|TEXTAREA)$/.test(od.tagName) || od.type === "checkbox") return ciz();
+  const sec = od.id ? "#" + CSS.escape(od.id) : od.dataset.alan ? `[data-alan="${CSS.escape(od.dataset.alan)}"]` : od.name ? `[name="${CSS.escape(od.name)}"]` : "";
+  if (!sec) return ciz();
+  const deger = od.value, bas = od.selectionStart, son = od.selectionEnd;
+  const r = ciz();
+  const y = kap.querySelector(sec);
+  if (y && document.activeElement !== y) { if (y.value !== deger) y.value = deger; y.focus({ preventScroll: true }); try { y.setSelectionRange(bas, son); } catch { } }
+  return r;
+}
+function cizTuvalIc(k, gir) {
   const kod = S.marka;
   if (gir) { k.classList.remove("gir"); void k.offsetWidth; k.classList.add("gir"); setTimeout(() => k.classList.remove("gir"), 700); }
   if (S.bolum === "hafiza") return cizHafiza(k, kod);
