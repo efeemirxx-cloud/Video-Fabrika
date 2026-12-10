@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "video-fabrika": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "fabrika/mcp_sunucu.py",
+        "--yaz"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    },
+    "tarayici": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "fabrika/tarayici_mcp.py"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}

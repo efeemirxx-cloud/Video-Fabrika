@@ -1,0 +1,228 @@
+{
+  "ad": "Sokak Afişi",
+  "aciklama": "Esnaf lokantası / sokak lezzeti reels'i için. Ham telefon çekimi 1.2–1.6× hızlandırılıp yarım vuruşlarda SERT KESMEYLE akar, uzun çekimler parçalanıp aynı çekimden birkaç an alınır; renk kullanıcının CapCut çıktısından öğrenilmiş LUT (capcut_sicak: Sıcak Atmosfer Işığı görünümü), 60 fps; açılışta bir kırmızı flaş. Sonda son çekim bulanıklaşıp marka rengine boyanır, Bozon Black Italic başlık satırları vuruşlarda patlar, boya lekesiyle '= MARKA' bandına kapanır. Esnaf lokantası, kasap, fırın, kafe, sokak lezzeti için.",
+  "fps": 60,
+  "renk": "capcut_sicak",
+  "efektler": {
+    "vinyet": 0.0,
+    "gren": 0.0
+  },
+  "yazi": {
+    "baslik": {
+      "aile": [
+        "Bozon Black Italic",
+        "Poppins Black Italic",
+        "Montserrat Italic"
+      ],
+      "agirlik": 900,
+      "italik": 0.2,
+      "renk": "#ffffff",
+      "buyuk": true,
+      "boyut": 175,
+      "golge": [
+        {
+          "renk": "marka.ana",
+          "ofset": [
+            8,
+            9
+          ],
+          "opaklik": 0.72
+        }
+      ]
+    },
+    "bant": {
+      "aile": [
+        "Bozon Bold",
+        "Poppins Bold",
+        "Montserrat"
+      ],
+      "agirlik": 700,
+      "renk": "#ffffff",
+      "buyuk": true,
+      "boyut": 96,
+      "aralik": 0.01
+    },
+    "govde": {
+      "aile": [
+        "Bozon Extra Bold",
+        "Poppins Bold",
+        "Montserrat"
+      ],
+      "agirlik": 800,
+      "renk": "#ffffff",
+      "golge": {
+        "renk": "#000000",
+        "ofset": [
+          0,
+          3
+        ],
+        "yayilma": 4,
+        "opaklik": 0.55
+      },
+      "boyut": 72
+    },
+    "etiket": {
+      "aile": [
+        "Bozon Black Italic",
+        "Poppins Black Italic"
+      ],
+      "agirlik": 900,
+      "italik": 0.14,
+      "renk": "#ffffff",
+      "buyuk": true,
+      "boyut": 60
+    },
+    "kucuk": {
+      "aile": [
+        "Bozon Bold",
+        "Poppins SemiBold"
+      ],
+      "agirlik": 700,
+      "renk": "#ffffff",
+      "boyut": 38,
+      "golge": {
+        "renk": "#000000",
+        "ofset": [
+          0,
+          2
+        ],
+        "yayilma": 3,
+        "opaklik": 0.5
+      }
+    },
+    "altyazi": {
+      "aile": [
+        "Bozon Black",
+        "Poppins Black"
+      ],
+      "agirlik": 900,
+      "renk": "#ffffff",
+      "kontur": {
+        "renk": "#000000",
+        "kalinlik": 7
+      },
+      "boyut": 72
+    }
+  },
+  "etiket": {
+    "dolgu": "marka.ana",
+    "ek_dolgu": "marka.ikincil",
+    "ek_yazi_renk": "marka.koyu",
+    "anim": "pop"
+  },
+  "alt_bant": {
+    "cizgi": "marka.ikincil"
+  },
+  "bilgi": {
+    "ikon": "marka.ikincil"
+  },
+  "gecisler": {
+    "normal": "kesme",
+    "vurgu": [],
+    "vurgu_her": 0,
+    "flas": {
+      "kesmeler": [
+        3
+      ],
+      "renk": "marka.ana",
+      "sure": 0.3,
+      "guc": 0.75
+    }
+  },
+  "hareket": {
+    "video": {
+      "tip": "sabit"
+    },
+    "foto": {
+      "tip": "itme",
+      "guc": 0.05
+    },
+    "varsayilan": {
+      "tip": "sabit"
+    }
+  },
+  "tempo": {
+    "birim": 0.5,
+    "hedef_sn": 0.62,
+    "uzunluklar": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "kanca": 2,
+    "atmosfer": 1.5,
+    "urun": 1.5,
+    "detay": 1,
+    "insan": 1.5,
+    "final": 2,
+    "varsayilan": 1.5,
+    "video_hiz": 1.4,
+    "parca_sn": 2.0,
+    "agirliklar": {
+      "w_s": 0.5,
+      "w_t": 0.5
+    },
+    "sahne_basina": 1
+  },
+  "baslik_yigin": {
+    "konum": [
+      0.5,
+      0.405
+    ],
+    "boyut": 175,
+    "satir_araligi": 1.06,
+    "anim_sure": 0.1,
+    "baslangic_olcek": 0.82,
+    "geri_tepme": 1.6,
+    "ilk_gecikme": 0.05,
+    "ilk_bosluk_vurus": 0.25,
+    "aralik_vurus": 1.0,
+    "son_bekleme_vurus": 1.05,
+    "arka": {
+      "bulanik": 30,
+      "renk": "marka.ana",
+      "opaklik": 0.62,
+      "gecis": 0.7,
+      "renk_gecikme": 0.25,
+      "renk_gecis": 0.9
+    }
+  },
+  "kapanis": {
+    "varyant": "kayan_bant",
+    "hiz": 0,
+    "zemin": "marka.ana",
+    "giris": "boya",
+    "giris_sure": 0.2,
+    "golge": null,
+    "isaret": "=",
+    "isaret_renk": "marka.ikincil",
+    "isaret_olcek": 1.5,
+    "merkez": [
+      0.85,
+      0.06
+    ],
+    "sure": 2.5,
+    "logo": null
+  },
+  "sfx": {
+    "vurgu_gecis": {},
+    "baslik_satir": {
+      "tur": "pop",
+      "db": -16
+    },
+    "baslik_ilk": {
+      "tur": "pop",
+      "db": -15
+    },
+    "kapanis_once": null,
+    "kapanis": {
+      "tur": "whoosh",
+      "db": -16
+    },
+    "azami": 4
+  },
+  "muzik": {
+    "bitis_fade": 0.6
+  }
+}

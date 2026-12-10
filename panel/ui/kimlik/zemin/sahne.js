@@ -1,0 +1,2 @@
+// kimlik/uret.py üretir: ana sayfa çark zemini (1000 birimlik sahne; boy px = birim)
+window.CARK_SAHNE = [{"ad": "c1", "x": 267.5, "y": 227.5, "boy": 585, "sure": 160.0, "yon": 1}, {"ad": "c2", "x": 662.5, "y": 83.3, "boy": 287, "sure": 70.0, "yon": -1}, {"ad": "c3", "x": -7.9, "y": 542.7, "boy": 387, "sure": 100.0, "yon": -1}, {"ad": "c4", "x": 637.7, "y": -56.4, "boy": 205, "sure": 45.0, "yon": 1}, {"ad": "c5", "x": 609.0, "y": 717.0, "boy": 238, "sure": 55.0, "yon": -1}];

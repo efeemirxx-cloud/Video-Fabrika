@@ -1,0 +1,13 @@
+{
+  "name": "video-fabrika-panel",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "tauri": "tauri",
+    "gelistir": "tauri dev",
+    "derle": "tauri build --no-bundle"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

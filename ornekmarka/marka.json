@@ -1,0 +1,18 @@
+{
+  "ad": "Örnek Marka",
+  "kisa_ad": "Örnek",
+  "sehir": "",
+  "sektor": "kafe",
+  "renkler": {
+    "ana": "#0FA3A0",
+    "ikincil": "#111111"
+  },
+  "yazi": {},
+  "anlatim": {
+    "ton": "sıcak, sade, samimi"
+  },
+  "_kaynaklar": {
+    "ad": "örnek",
+    "renkler": "örnek"
+  }
+}

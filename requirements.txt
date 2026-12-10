@@ -1,0 +1,12 @@
+numpy
+opencv-python
+Pillow
+fonttools
+brotli
+pymupdf
+imageio-ffmpeg
+edge-tts
+mcp
+faster-whisper
+onnxruntime
+tokenizers

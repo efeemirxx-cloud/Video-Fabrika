@@ -1,0 +1,40 @@
+{
+  "ad": "Sinematik Zarif",
+  "aciklama": "Yavaş ve sakin: 60 fps çekimler 0,5 hızda pürüzsüz ağır çekim (30 fps çıktı), vuruşlarda sert kesme, yalnız bölüm geçişlerinde kısa çapraz geçiş. Yumuşak film rengi, çok hafif gren ve vinyet. Playfair Display italik başlık + harf aralıklı küçük yazı; koyu sıcak zeminde logo + isim + iletişimle zarif kapanış. Restoran, kafe, otel, butik, premium ürün için.",
+  "fps": 30,
+  "renk": "yumusak",
+  "efektler": {"vinyet": 0.16, "gren": 0.05},
+  "video_hiz": 0.5,
+  "yazi": {
+    "baslik": {"aile": ["Playfair Display Italic", "DM Serif Display Italic", "georgiai.ttf"], "agirlik": 500,
+               "renk": "#fbf6ee", "boyut": 112,
+               "golge": {"renk": "#000000", "ofset": [0, 2], "yayilma": 6, "opaklik": 0.5}},
+    "kapanis_baslik": {"aile": ["Playfair Display Italic", "DM Serif Display Italic", "georgiai.ttf"], "agirlik": 500,
+                       "renk": "#fbf6ee", "boyut": 100},
+    "govde": {"aile": ["Playfair Display", "DM Serif Display", "georgia.ttf"], "agirlik": 500, "renk": "#fbf6ee", "boyut": 64,
+              "golge": {"renk": "#000000", "ofset": [0, 2], "yayilma": 5, "opaklik": 0.5}},
+    "kucuk": {"aile": ["Montserrat", "Inter"], "agirlik": 600, "renk": "#f3ece0", "boyut": 34, "buyuk": true,
+              "aralik": 0.3, "golge": {"renk": "#000000", "ofset": [0, 2], "yayilma": 4, "opaklik": 0.5}},
+    "etiket": {"aile": ["Playfair Display Italic", "DM Serif Display Italic"], "agirlik": 500, "renk": "#fbf6ee", "boyut": 66},
+    "etiket_ek": {"aile": ["Montserrat", "Inter"], "agirlik": 700, "renk": "#1a1612", "boyut": 34, "aralik": 0.14, "buyuk": true},
+    "bilgi": {"aile": ["Montserrat", "Inter"], "agirlik": 500, "renk": "#f3ece0", "boyut": 40, "aralik": 0.02},
+    "altyazi": {"aile": ["Playfair Display", "georgia.ttf"], "agirlik": 500, "renk": "#ffffff",
+                "golge": {"renk": "#000000", "ofset": [0, 2], "yayilma": 6, "opaklik": 0.7}, "boyut": 62}
+  },
+  "etiket": {"dolgu": "#0d0b09", "opaklik": 0.42, "yaricap": null, "ek_dolgu": "marka.ikincil", "ek_yazi_renk": "#1a1612", "anim": "zarif"},
+  "alt_bant": {"cizgi": "marka.ikincil"},
+  "bilgi": {"ikon": "marka.ikincil"},
+  "gecisler": {"normal": "kesme", "vurgu": [{"tip": "cakisma", "sure": 0.3}], "vurgu_her": 0},
+  "hareket": {
+    "video": {"tip": "sabit"},
+    "foto": {"tip": "itme", "guc": 0.04},
+    "varsayilan": {"tip": "sabit"}
+  },
+  "tempo": {"birim": 1, "kanca": 4, "atmosfer": 3, "urun": 3, "detay": 2, "insan": 3, "final": 4, "varsayilan": 3},
+  "okunurluk_bandi": true,
+  "okunurluk_bandi_guc": 0.42,
+  "baslik_yigin": {"konum": [0.5, 0.4], "boyut": 112, "arka": {"bulanik": 12, "renk": "#000000", "opaklik": 0.3, "gecis": 0.8}},
+  "kapanis": {"varyant": "merkez", "zemin": "#15100c", "giris": "cakisma", "giris_sure": 0.5, "cizgi": "marka.ikincil", "sure": 3.0, "logo_en": 760},
+  "sfx": {"vurgu_gecis": {}, "baslik_satir": null, "baslik_ilk": null, "kapanis_once": null, "kapanis": null, "azami": 2},
+  "muzik": {"bitis_fade": 1.6}
+}

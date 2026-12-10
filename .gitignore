@@ -1,0 +1,27 @@
+# markalar: her kullanıcının kendi markaları (örnek marka hariç) depoya girmez
+/*/
+!/fabrika/
+!/video-fabrika/
+!/panel/
+!/kimlik/
+!/ornekmarka/
+!/.claude/
+# çıktılar ve önbellekler
+__pycache__/
+*.pyc
+.medya/
+*/kurgu/
+*/uretim/
+*/cikti/
+takvim/
+panel/node_modules/
+panel/src-tauri/target/
+panel/src-tauri/gen/
+fabrika/ortak/degisiklikler.log
+# lisanslı fontları depoya koyma
+video-fabrika/fontlar/*
+!video-fabrika/fontlar/google/
+!video-fabrika/fontlar/katalog.json
+# anahtarlar
+.env
+*.key
